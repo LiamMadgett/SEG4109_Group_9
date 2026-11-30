@@ -92,7 +92,7 @@ Blue shapes are data stores. Orange steps are where personal data is removed.
 | 5 | Normalize | `pipeline.normalize` | Raw records | Text, timestamp, source (plus a location hint that is not stored) | TR9 |
 | 6 | De-duplicate | `pipeline.deduplicate` | Normalized records | One record per text fingerprint | TR1 |
 | 7 | Filter for relevance | `pipeline.is_transit_relevant` | Reddit records | Transit-related records only | TR2 |
-| 8 | Remove personal data | `pipeline.scrub_pii` | Text | Text with handles, emails and phone numbers replaced | TR9 |
+| 8 | Remove personal data | `pipeline.scrub_pii` | Text | Text with handles, Reddit profile links, emails and phone numbers replaced | TR9 |
 | 9 | Score sentiment | `sentiment.score` | Scrubbed text | Label and confidence | TR3 |
 | 10 | Tag | `tagging.tag` | Scrubbed text, location hint, `routes.csv`, `stops.csv` | Route, stop, category, `needs_review` flag | TR4 |
 | 11 | Store | `store.save` | Processed records | New rows in `feedback`; one row in `runs` | TR5, TR8 |
