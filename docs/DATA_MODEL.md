@@ -106,7 +106,7 @@ Indexes: unique on `fingerprint`; non-unique on `posted_at` and on `route`.
 | `id` | INTEGER, primary key | No | Autoincrement | SQLite |
 | `source` | TEXT | No | `reddit`, `app_store`, `google_maps` | Collector; `app-store` and `google-maps` in the staging file are renamed |
 | `posted_at` | TEXT | No | `YYYY-MM-DDTHH:MM:SS`; UTC for live data | `publishedAt`, or `collectedAt` when it is empty |
-| `text` | TEXT | No | Free text; extra spaces collapsed; handles, emails and phone numbers replaced by `[user removed]`, `[email removed]`, `[phone removed]` | Title and text of the post, after the PII step |
+| `text` | TEXT | No | Free text; extra spaces collapsed; handles, Reddit profile links, emails and phone numbers replaced by `[user removed]`, `[email removed]`, `[phone removed]` | Title and text of the post, after the PII step |
 | `sentiment` | TEXT | No | `negative`, `neutral`, `positive` | `sentiment.score`; staff override |
 | `confidence` | REAL | No | 0.5 for neutral; 0.7 to 0.95 for other scores; 1.0 after a staff override of the sentiment | `sentiment.score`; staff override |
 | `route` | TEXT | Yes | A `route_id` in `routes.csv` | `tagging.tag`; staff override |
@@ -143,7 +143,7 @@ Indexes: unique on `fingerprint`; non-unique on `posted_at` and on `route`.
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | INTEGER, primary key | No | Autoincrement | SQLite |
 | `kind` | TEXT | No | `nightly`, `manual`, `startup` | Trigger of the cycle |
-| `started_at` | TEXT | No | `YYYY-MM-DDTHH:MM:SS`, local time | Start of the Python pipeline (after the Node.js step) |
+| `started_at` | TEXT | No | `YYYY-MM-DDTHH:MM:SS`, local time | Start of the cycle, before the Node.js step when it runs |
 | `finished_at` | TEXT | Yes | Same format; null while running | End of the cycle |
 | `status` | TEXT, default `running` | No | `running`, `ok`, `failed` | Pipeline |
 | `stored` | INTEGER | Yes | 0 or more; null while running | New feedback rows |

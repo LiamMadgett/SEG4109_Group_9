@@ -47,7 +47,7 @@
 
   <section class="card span-12" aria-labelledby="history-title">
     <div class="card-head"><h2 id="history-title">Override history</h2></div>
-    <div class="table-wrap"><table>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Override history"><table>
       <thead><tr><th scope="col">When (UTC)</th><th scope="col">By</th><th scope="col">Field</th><th scope="col">Old value</th><th scope="col">New value</th></tr></thead>
       <tbody>
       {% for h in history %}

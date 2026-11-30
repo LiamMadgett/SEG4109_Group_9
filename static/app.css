@@ -98,6 +98,8 @@ footer { max-width: 1280px; margin: 0 auto; padding: 0 16px 32px; color: var(--i
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 10px 12px; align-items: end; margin: 0 0 20px; }
 .filters label, .field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--ink-2); }
 .filters select, .filters input { width: 100%; }
+.field { min-width: 0; }
+.field select { width: 100%; min-width: 0; }
 .filters > button, .filters > .button { justify-self: start; }
 select, input[type="text"], input[type="search"], input[type="password"], input[type="number"] {
   font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface);
@@ -155,7 +157,7 @@ summary { cursor: pointer; color: var(--accent); }
 .takeaways-empty { margin: 0; color: var(--ink-2); }
 
 /* Tables */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
 table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
 caption { text-align: left; color: var(--ink-2); padding: 0 0 8px; font-size: 0.85rem; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }

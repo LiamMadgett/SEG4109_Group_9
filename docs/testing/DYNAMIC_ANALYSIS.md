@@ -15,9 +15,11 @@ WBS 1.9.3 and 1.9.4, with an automated scan for 1.8.7. Code analyzed by running 
 | TR6: access by role | Three roles | 12 requests by 4 users, all as required | Pass |
 | TR7: page load with 12 months of data | Under 3 s | 0.17 s at most in a browser (dashboard, cold cache) | Pass |
 | TR8: cycle time | Finished before 06:00 | 0.9 s including live App Store collection | Pass |
-| TR9: personal data removed | Usernames, handles, contact details | Removed except usernames in profile links (D1) | **Defect** |
-| TR11: WCAG 2.1 AA, automated rules | No violations | 1 violation (D4) and 2 layout problems (D2, D3) | **Defect** |
+| TR9: personal data removed | Usernames, handles, contact details | Profile links missed (D1); removed after the fix | Pass after fix |
+| TR11: WCAG 2.1 AA, automated rules | No violations | 1 violation (D4) and 2 layout problems (D2, D3); none after the fix | Pass after fix |
 | Criterion 1: five unattended daily cycles | 5 in a row | No scheduled night run found | **Not verified** |
+
+Sections 3 to 5 describe commit `57b5fe9`, before the fixes. The defects found are in section 6, and the results after fixing them are in section 7.
 
 ## 2. Commands
 
@@ -142,7 +144,7 @@ Only the App Store runs live: there are no Reddit or Google credentials yet, so 
 | Email address | Yes |
 | `@name`, `u/name`, `/u/name` | Yes |
 | `reddit.com/user/name`, `https://www.reddit.com/u/name` | **No (D1)** |
-| A person's name | **No** (see section 7) |
+| A person's name | **No** (see section 8) |
 
 ### 5.5 Accessibility, automated rules (TR11)
 
@@ -154,20 +156,37 @@ axe-core 4.14.1, WCAG 2.0 and 2.1 A and AA rules, on the sign-in, dashboard, fee
 
 ## 6. Defects found (input to WBS 1.9.6)
 
-None is fixed yet. The suggested fixes for D1 to D4 were tried on the running page or function and worked; D5 was not tried.
+All five are fixed on branch `fix/acceptance-defects`. D1, D4 and D5 have automated tests that failed before the fix. D2 and D3 are layout defects and were checked in the browser.
 
-| ID | Severity | Defect | Suggested fix |
+| ID | Severity | Defect | Fix |
 | :--- | :--- | :--- | :--- |
-| D1 | High (TR9, R1.3) | Usernames inside Reddit profile links are stored | In `pipeline.py`, also replace `(?:https?://)?(?:\w+\.)?reddit\.com/u(?:ser)?/[\w-]+` with `[user removed]`, before the other rules |
-| D2 | Medium (TR5, TR11) | On the retagging page the four fields run off the card and 335 pixels off the right side of a 1366-pixel screen (425 on a phone), because the route list has long names | In `app.css`: `.field { min-width: 0 }` and `.field select { width: 100%; min-width: 0 }` |
-| D3 | Low (TR11) | On a phone the feedback page scrolls 428 pixels sideways into empty space | In `app.css`: add `position: relative` to `.table-wrap` |
-| D4 | Medium (TR11) | On a phone the run log on the admin page cannot be scrolled with the keyboard (axe `scrollable-region-focusable`, serious) | In the template: `tabindex="0" role="region" aria-label="Collection run log"` on that `.table-wrap` |
-| D5 | Low (TR8) | `runs.started_at` is set after the Node.js step, so the run log leaves out collection time | Start the run in `nightly_cycle`, before `run_ingestion` |
+| D1 | High (TR9, R1.3) | Usernames inside Reddit profile links are stored. Found while fixing: a username with an escaped underscore (`u/name\_x`, as Reddit text can contain) was only partly removed | `pipeline.scrub_pii` also replaces Reddit profile links, and the handle rule allows an escaped underscore |
+| D2 | Medium (TR5, TR11) | On the retagging page the four fields run off the card and 335 pixels off the right side of a 1366-pixel screen (425 on a phone), because the route list has long names | `static/app.css`: the fields take the width of the card |
+| D3 | Low (TR11) | On a phone the feedback page scrolls 428 pixels sideways into empty space | `static/app.css`: hidden labels stay inside their table |
+| D4 | Medium (TR11) | On a phone the run log on the admin page cannot be scrolled with the keyboard (axe `scrollable-region-focusable`, serious) | `admin.html`: the table is a labelled region with a tab stop. The override history in `item.html` gets the same |
+| D5 | Low (TR8) | `runs.started_at` is set after the Node.js step, so the run log leaves out collection time | `scheduler.nightly_cycle` and the Admin page take the start time before the Node.js step |
 
-## 7. Not verified, and decisions for the group
+## 7. Regression test after the fixes (WBS 1.9.6)
+
+| Check | Before | After |
+| :--- | :--- | :--- |
+| Python tests | 48 passed | 58 passed (10 added) |
+| Python line coverage | 86%; `scheduler.py` 43% | 87%; `scheduler.py` 47% |
+| Node.js tests | 9 passed | 9 passed |
+| flake8, pylint, bandit, ESLint | 0, 9.89, 16, 0 | 0, 9.89, 16, 0 |
+| Personal-data checks (section 5.4) | 7 of 10 removed | 9 of 10 removed; a person's name is still kept |
+| axe-core violations, 5 pages, 2 widths, 2 themes | 1 page | None |
+| Sideways scrolling | Retagging page 335 and 425 pixels, feedback page 428 | None |
+| Slowest browser load of the dashboard (cold cache) | 172 ms | 184 ms |
+| Pipeline cycle on 8,760 new records | 0.56 s | 0.59 s |
+| Access by role, hostile input, tagging share | Section 5 | Same results |
+
+Stored data: the 29 items in the database on the machine used for this report were checked with the new scrubber and none needs to change. A database with live Reddit data would need the new scrubber run over its stored items (R1.3 contingency).
+
+## 8. Not verified, and decisions for the group
 
 1. **Criterion 1, five consecutive daily cycles.** The run log on the machine used for this report has no scheduled night run. The last five nights that end by Dec 5 are Dec 1 to Dec 5 (02:00 each), so the scheduler must be running by the evening of Nov 30, on a machine that stays on. Starting on Nov 29 leaves one spare night.
 2. **TR3, 80% agreement.** Waiting for the labelled set.
 3. **Names in post text.** TR9 lists usernames, handles and contact details; the risk assessment (R1.3) also lists names. The scrubber does not detect names. Either accept this and say so, or add a rule.
-4. **Coverage of `scheduler.py` (43%)** and of `google-maps.js` (none): add tests if time allows.
-5. **Docker image.** Not rebuilt for this report. The published image (`2.0`, Nov 25) does not include commit `57b5fe9`.
+4. **Coverage of `scheduler.py` (47% after the fixes)** and of `google-maps.js` (none): add tests if time allows.
+5. **Docker image.** Not rebuilt for this report. The published image (`2.0`, Nov 25) matches `8499bab`, so it includes neither commit `57b5fe9` nor these fixes.

@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from trfd import collectors, pipeline
+from trfd import collectors, pipeline, store
 
 ROOT = Path(__file__).resolve().parent.parent
 CLI = ROOT / "packages" / "ingestion" / "src" / "cli.js"
@@ -62,8 +62,10 @@ def run_ingestion(timeout=600):
 
 
 def nightly_cycle(db_path=None, kind="nightly"):
+    started_at = store.now()
     ingestion = run_ingestion()
-    stored, raised = pipeline.run_cycle(db_path, kind=kind, note=f"ingestion {ingestion}")
+    stored, raised = pipeline.run_cycle(db_path, kind=kind, note=f"ingestion {ingestion}",
+                                        started_at=started_at)
     return ingestion, stored, raised
 
 
