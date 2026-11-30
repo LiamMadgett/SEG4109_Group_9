@@ -156,7 +156,7 @@ axe-core 4.14.1, WCAG 2.0 and 2.1 A and AA rules, on the sign-in, dashboard, fee
 
 ## 6. Defects found (input to WBS 1.9.6)
 
-All five are fixed on branch `fix/acceptance-defects`. D1, D4 and D5 have automated tests that failed before the fix. D2 and D3 are layout defects and were checked in the browser.
+All five are fixed (pull request #10). D1, D4 and D5 have automated tests that failed before the fix. D2 and D3 are layout defects and were checked in the browser.
 
 | ID | Severity | Defect | Fix |
 | :--- | :--- | :--- | :--- |
@@ -189,4 +189,5 @@ Stored data: the 29 items in the database on the machine used for this report we
 2. **TR3, 80% agreement.** Waiting for the labelled set.
 3. **Names in post text.** TR9 lists usernames, handles and contact details; the risk assessment (R1.3) also lists names. The scrubber does not detect names. Either accept this and say so, or add a rule.
 4. **Coverage of `scheduler.py` (47% after the fixes)** and of `google-maps.js` (none): add tests if time allows.
-5. **Docker image.** Not rebuilt for this report. The published image (`2.0`, Nov 25) matches `8499bab`, so it includes neither commit `57b5fe9` nor these fixes.
+5. **Docker image: done.** `ap046/trfd-dashboard:2.1` (also `latest`) was built from `d11624e` on Nov 29 and includes these fixes. The published files match the repository. The container started, answered sign-in, the dashboard and the API, and ran a full cycle with live App Store reviews (34 fetched, 10 from the last 12 months stored).
+6. **App Store feed.** For a few minutes on Nov 29 Apple returned an empty feed, and collection reported 0 reviews without an error. Reviews collected earlier stay in the staging file. On a new container, run the collection again if the App Store shows sample data.

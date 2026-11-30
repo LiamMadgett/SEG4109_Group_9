@@ -16,9 +16,9 @@ As of Nov 29, 2026. All tools are free or have a free tier (TR12).
 | Tool | Used for | Where |
 | :--- | :--- | :--- |
 | Git and GitHub | Source code, documents, review | <https://github.com/sspen094/SEG4109_Group_9> |
-| GitHub Flow | Short branches (`feature/*`, `fix/*`, `docs/*`) merged into `main` by pull request | Pull requests #1 and #3 to #8, all merged; issue #2, closed |
+| GitHub Flow | Short branches (`feature/*`, `fix/*`, `docs/*`) merged into `main` by pull request | Pull requests #1 and #3 to #10, all merged; issue #2, closed |
 | Conventional Commits | Commit messages (`feat:`, `fix:`, `docs:`, `chore:`) | [METHODOLOGY.md](METHODOLOGY.md) |
-| Docker Hub | Versioned images | `ap046/trfd-dashboard`: `1.0` (Nov 22), `2.0` and `latest` (Nov 25) |
+| Docker Hub | Versioned images | `ap046/trfd-dashboard`: `1.0` (Nov 22), `2.0` (Nov 25), `2.1` and `latest` (Nov 29, commit `d11624e`) |
 
 ## Development and testing
 
@@ -33,7 +33,7 @@ As of Nov 29, 2026. All tools are free or have a free tier (TR12).
 | ESLint | 10.16.0 | JavaScript static analysis |
 | pip-audit, npm audit | 2.10.1, 10.9.4 | Known vulnerabilities in dependencies |
 | axe-core | 4.14.1 | Automated accessibility rules ([report](testing/DYNAMIC_ANALYSIS.md)) |
-| Docker | | Container build |
+| Docker | 29.9.3 | Container build |
 
 ## Data sources
 

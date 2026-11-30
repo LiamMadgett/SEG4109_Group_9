@@ -113,6 +113,7 @@ npm run lint
 - [Software Components](docs/COMPONENTS.md)
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Development Methodology](docs/METHODOLOGY.md)
+- [API Specification](docs/API.md)
 - [Data Pipeline Diagram](docs/DATA_PIPELINE.md)
 - [Data Model: ERD and Data Dictionary](docs/DATA_MODEL.md)
 - [Project Network Diagram](docs/risk-simulation/NETWORK.md)

@@ -23,6 +23,8 @@ Transit Rider Feedback Dashboard (TRFD), SEG4105 Group 9. The dashboard and proc
 | Container build | /Dockerfile, /.dockerignore | Builds the runnable image (Python app plus the Node.js binary for ingestion, nightly scheduler on) | python:3.12-slim and node:22-slim base images |
 
 ## 2. External Interfaces & APIs
+The full specification is in [API.md](API.md).
+
 - Input Interfaces:
   - Source connectors (ingestion package): Reddit through the Devvit endpoint, Apple's public App Store customer reviews RSS feed, Google Places API (place references only), Yelp Fusion API (outside the scope statement, not loaded by the pipeline).
   - GTFS reference data (routes and stations) loaded from `/data`; `python -m trfd.gtfs` rebuilds it from OC Transpo's public GTFS Schedule feed.
