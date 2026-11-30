@@ -7,9 +7,15 @@
   ],
   "scripts": {
     "ingest": "npm run ingest --workspace @otrs/ingestion --",
+    "lint": "eslint .",
     "test": "npm test --workspaces --if-present"
   },
   "engines": {
     "node": ">=20.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0"
   }
 }

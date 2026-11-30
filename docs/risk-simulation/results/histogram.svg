@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1128 666" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Histograms of simulated TRFD finish dates">
+<rect width="1128" height="666" fill="#ffffff"/>
+<text x="64" y="30" font-size="18" font-weight="600" fill="#191919">Simulated date when the last work package finishes</text>
+<rect x="64" y="42" width="12" height="12" rx="2" fill="#257de0"/><text x="82" y="53" font-size="13" fill="#666666">By Fri Dec 4 (meets M6)</text>
+<rect x="234" y="42" width="12" height="12" rx="2" fill="#f47230"/><text x="252" y="53" font-size="13" fill="#666666">After Dec 5 (misses M6)</text>
+<text x="64" y="92" font-size="14" font-weight="600" fill="#191919">Gates held to their baseline dates</text><text x="1104" y="92" font-size="13" fill="#666666" text-anchor="end">By Dec 5: 4% of runs. 80% of runs finish by Dec 8.</text>
+<line x1="64" x2="1104" y1="316.0" y2="316.0" stroke="#e4e4e4"/><text x="56" y="320.0" font-size="12" fill="#666666" text-anchor="end">0%</text>
+<line x1="64" x2="1104" y1="283.0" y2="283.0" stroke="#e4e4e4"/><text x="56" y="287.0" font-size="12" fill="#666666" text-anchor="end">10%</text>
+<line x1="64" x2="1104" y1="250.0" y2="250.0" stroke="#e4e4e4"/><text x="56" y="254.0" font-size="12" fill="#666666" text-anchor="end">20%</text>
+<line x1="64" x2="1104" y1="217.0" y2="217.0" stroke="#e4e4e4"/><text x="56" y="221.0" font-size="12" fill="#666666" text-anchor="end">30%</text>
+<line x1="64" x2="1104" y1="184.0" y2="184.0" stroke="#e4e4e4"/><text x="56" y="188.0" font-size="12" fill="#666666" text-anchor="end">40%</text>
+<line x1="64" x2="1104" y1="151.0" y2="151.0" stroke="#e4e4e4"/><text x="56" y="155.0" font-size="12" fill="#666666" text-anchor="end">50%</text>
+<line x1="64" x2="1104" y1="118.0" y2="118.0" stroke="#e4e4e4"/><text x="56" y="122.0" font-size="12" fill="#666666" text-anchor="end">60%</text>
+<text x="96.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 20</text>
+<text x="161.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 23</text>
+<text x="226.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 24</text>
+<text x="291.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 25</text>
+<text x="356.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 26</text>
+<text x="421.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 27</text>
+<text x="486.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Nov 30</text>
+<text x="551.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 1</text>
+<text x="616.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 2</text>
+<text x="681.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 3</text>
+<path d="M734.5 316.0V306.2Q734.5 302.2 738.5 302.2H754.5Q758.5 302.2 758.5 306.2V316.0Z" fill="#257de0"/>
+<text x="746.5" y="296.2" font-size="11" fill="#191919" text-anchor="middle">4%</text>
+<text x="746.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 4</text>
+<path d="M799.5 316.0V145.4Q799.5 141.4 803.5 141.4H819.5Q823.5 141.4 823.5 145.4V316.0Z" fill="#f47230"/>
+<text x="811.5" y="135.4" font-size="11" fill="#191919" text-anchor="middle">53%</text>
+<text x="811.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 7</text>
+<path d="M864.5 316.0V200.7Q864.5 196.7 868.5 196.7H884.5Q888.5 196.7 888.5 200.7V316.0Z" fill="#f47230"/>
+<text x="876.5" y="190.7" font-size="11" fill="#191919" text-anchor="middle">36%</text>
+<text x="876.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 8</text>
+<path d="M929.5 316.0V298.7Q929.5 294.7 933.5 294.7H949.5Q953.5 294.7 953.5 298.7V316.0Z" fill="#f47230"/>
+<text x="941.5" y="288.7" font-size="11" fill="#191919" text-anchor="middle">6%</text>
+<text x="941.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 9</text>
+<path d="M994.5 316.0V316.0Q994.5 315.0 995.5 315.0H1017.5Q1018.5 315.0 1018.5 316.0V316.0Z" fill="#f47230"/>
+<text x="1006.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 10</text>
+<path d="M1059.5 316.0V316.0Q1059.5 316.0 1059.5 316.0H1083.5Q1083.5 316.0 1083.5 316.0V316.0Z" fill="#f47230"/>
+<text x="1071.5" y="334.0" font-size="11" fill="#666666" text-anchor="middle">Dec 11</text>
+<text x="64" y="382" font-size="14" font-weight="600" fill="#191919">Gates released: work starts as soon as its inputs are ready</text><text x="1104" y="382" font-size="13" fill="#666666" text-anchor="end">By Dec 5: 98.2% of runs. 80% of runs finish by Dec 2.</text>
+<line x1="64" x2="1104" y1="606.0" y2="606.0" stroke="#e4e4e4"/><text x="56" y="610.0" font-size="12" fill="#666666" text-anchor="end">0%</text>
+<line x1="64" x2="1104" y1="573.0" y2="573.0" stroke="#e4e4e4"/><text x="56" y="577.0" font-size="12" fill="#666666" text-anchor="end">10%</text>
+<line x1="64" x2="1104" y1="540.0" y2="540.0" stroke="#e4e4e4"/><text x="56" y="544.0" font-size="12" fill="#666666" text-anchor="end">20%</text>
+<line x1="64" x2="1104" y1="507.0" y2="507.0" stroke="#e4e4e4"/><text x="56" y="511.0" font-size="12" fill="#666666" text-anchor="end">30%</text>
+<line x1="64" x2="1104" y1="474.0" y2="474.0" stroke="#e4e4e4"/><text x="56" y="478.0" font-size="12" fill="#666666" text-anchor="end">40%</text>
+<line x1="64" x2="1104" y1="441.0" y2="441.0" stroke="#e4e4e4"/><text x="56" y="445.0" font-size="12" fill="#666666" text-anchor="end">50%</text>
+<line x1="64" x2="1104" y1="408.0" y2="408.0" stroke="#e4e4e4"/><text x="56" y="412.0" font-size="12" fill="#666666" text-anchor="end">60%</text>
+<path d="M84.5 606.0V606.0Q84.5 606.0 84.5 606.0H108.5Q108.5 606.0 108.5 606.0V606.0Z" fill="#257de0"/>
+<text x="96.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 20</text>
+<path d="M149.5 606.0V606.0Q149.5 605.8 149.7 605.8H173.3Q173.5 605.8 173.5 606.0V606.0Z" fill="#257de0"/>
+<text x="161.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 23</text>
+<path d="M214.5 606.0V606.0Q214.5 604.6 215.9 604.6H237.1Q238.5 604.6 238.5 606.0V606.0Z" fill="#257de0"/>
+<text x="226.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 24</text>
+<path d="M279.5 606.0V602.4Q279.5 598.4 283.5 598.4H299.5Q303.5 598.4 303.5 602.4V606.0Z" fill="#257de0"/>
+<text x="291.5" y="592.4" font-size="11" fill="#191919" text-anchor="middle">2%</text>
+<text x="291.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 25</text>
+<path d="M344.5 606.0V586.6Q344.5 582.6 348.5 582.6H364.5Q368.5 582.6 368.5 586.6V606.0Z" fill="#257de0"/>
+<text x="356.5" y="576.6" font-size="11" fill="#191919" text-anchor="middle">7%</text>
+<text x="356.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 26</text>
+<path d="M409.5 606.0V559.4Q409.5 555.4 413.5 555.4H429.5Q433.5 555.4 433.5 559.4V606.0Z" fill="#257de0"/>
+<text x="421.5" y="549.4" font-size="11" fill="#191919" text-anchor="middle">15%</text>
+<text x="421.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 27</text>
+<path d="M474.5 606.0V539.8Q474.5 535.8 478.5 535.8H494.5Q498.5 535.8 498.5 539.8V606.0Z" fill="#257de0"/>
+<text x="486.5" y="529.8" font-size="11" fill="#191919" text-anchor="middle">21%</text>
+<text x="486.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Nov 30</text>
+<path d="M539.5 606.0V537.9Q539.5 533.9 543.5 533.9H559.5Q563.5 533.9 563.5 537.9V606.0Z" fill="#257de0"/>
+<text x="551.5" y="527.9" font-size="11" fill="#191919" text-anchor="middle">22%</text>
+<text x="551.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 1</text>
+<path d="M604.5 606.0V554.8Q604.5 550.8 608.5 550.8H624.5Q628.5 550.8 628.5 554.8V606.0Z" fill="#257de0"/>
+<text x="616.5" y="544.8" font-size="11" fill="#191919" text-anchor="middle">17%</text>
+<text x="616.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 2</text>
+<path d="M669.5 606.0V580.0Q669.5 576.0 673.5 576.0H689.5Q693.5 576.0 693.5 580.0V606.0Z" fill="#257de0"/>
+<text x="681.5" y="570.0" font-size="11" fill="#191919" text-anchor="middle">9%</text>
+<text x="681.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 3</text>
+<path d="M734.5 606.0V596.7Q734.5 592.7 738.5 592.7H754.5Q758.5 592.7 758.5 596.7V606.0Z" fill="#257de0"/>
+<text x="746.5" y="586.7" font-size="11" fill="#191919" text-anchor="middle">4%</text>
+<text x="746.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 4</text>
+<path d="M799.5 606.0V605.3Q799.5 601.3 803.5 601.3H819.5Q823.5 601.3 823.5 605.3V606.0Z" fill="#f47230"/>
+<text x="811.5" y="595.3" font-size="11" fill="#191919" text-anchor="middle">1%</text>
+<text x="811.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 7</text>
+<path d="M864.5 606.0V606.0Q864.5 604.9 865.6 604.9H887.4Q888.5 604.9 888.5 606.0V606.0Z" fill="#f47230"/>
+<text x="876.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 8</text>
+<path d="M929.5 606.0V606.0Q929.5 605.8 929.7 605.8H953.3Q953.5 605.8 953.5 606.0V606.0Z" fill="#f47230"/>
+<text x="941.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 9</text>
+<path d="M994.5 606.0V606.0Q994.5 606.0 994.5 606.0H1018.5Q1018.5 606.0 1018.5 606.0V606.0Z" fill="#f47230"/>
+<text x="1006.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 10</text>
+<path d="M1059.5 606.0V606.0Q1059.5 606.0 1059.5 606.0H1083.5Q1083.5 606.0 1083.5 606.0V606.0Z" fill="#f47230"/>
+<text x="1071.5" y="624.0" font-size="11" fill="#666666" text-anchor="middle">Dec 11</text>
+<text x="64" y="650" font-size="12" fill="#666666">Share of runs per finish date, Monday to Friday calendar. Dates with under 0.5% of runs are not labelled.</text></svg>

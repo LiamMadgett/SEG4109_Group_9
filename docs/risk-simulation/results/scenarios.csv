@@ -1,0 +1,7 @@
+scenario,description,mean_day,sd_days,p50_date,p80_date,p95_date,prob_by_dec_5,prob_if_sat_dec_5_is_worked
+A,"Gates held, beta-PERT (main result)",60.93,0.66,2026-12-07,2026-12-08,2026-12-09,0.0418,0.5707
+B,"Gates held, triangular distribution",61.82,0.95,2026-12-08,2026-12-09,2026-12-10,0.0049,0.2006
+C,"Gates held, Phase 1 fixed (already complete)",60.94,0.67,2026-12-07,2026-12-08,2026-12-09,0.0437,0.5679
+D,M4 and M5 gates released,60.45,0.87,2026-12-07,2026-12-08,2026-12-08,0.3149,0.7403
+E,"M3, M4 and M5 gates released",58.88,1.13,2026-12-03,2026-12-04,2026-12-07,0.8397,0.9645
+F,All gates released (work starts when inputs are ready),56.20,1.74,2026-12-01,2026-12-02,2026-12-04,0.9819,0.9961
