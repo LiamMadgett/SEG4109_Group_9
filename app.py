@@ -268,9 +268,11 @@ def admin_delete_user(user_id):
 @app.post("/admin/run")
 @auth.require("admin")
 def admin_run():
+    started_at = store.now()
     ingestion = scheduler.run_ingestion() if request.form.get("ingest") else "not run"
     try:
-        stored, raised = pipeline.run_cycle(kind="manual", note=f"ingestion {ingestion}")
+        stored, raised = pipeline.run_cycle(kind="manual", note=f"ingestion {ingestion}",
+                                            started_at=started_at)
         flash(f"Collection cycle finished: {stored} new item(s), {len(raised)} alert(s)."
               f" Node ingestion: {ingestion}.", "ok")
     except Exception as exc:  # logged in the runs table by the pipeline

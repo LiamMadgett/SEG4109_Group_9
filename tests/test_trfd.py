@@ -29,6 +29,21 @@ def test_pii_scrubber_removes_handles_emails_and_phones():
     assert "[user removed]" in clean and "[phone removed]" in clean and "[email removed]" in clean
 
 
+@pytest.mark.parametrize("text", [
+    "See reddit.com/user/transit_fan", "See https://www.reddit.com/u/transit_fan/comments",
+    "See HTTPS://old.reddit.com/User/transit_fan?sort=new", "Ask u/transit_fan",
+    "Ask /u/transit_fan", "Ask @transit_fan", r"Ask u/transit\_fan",
+])
+def test_pii_scrubber_removes_usernames_in_links_and_mentions(text):
+    clean = pipeline.scrub_pii(text)
+    assert "transit" not in clean and "fan" not in clean and "[user removed]" in clean
+
+
+def test_pii_scrubber_keeps_links_that_name_no_user():
+    link = "https://www.reddit.com/r/ottawa/comments/abc/late_bus"
+    assert pipeline.scrub_pii(link) == link
+
+
 def test_normalize_drops_author():
     raw = {"source": "reddit", "author": "x", "posted_at": "2026-11-01", "text": " a   b "}
     assert pipeline.normalize(raw) == {"source": "reddit", "posted_at": "2026-11-01", "text": "a b"}
@@ -370,6 +385,16 @@ def test_scheduler_next_run_and_missing_node(monkeypatch):
     assert scheduler.run_ingestion().startswith("skipped")
 
 
+def test_run_log_includes_the_collection_step(db, conn, monkeypatch):
+    clock = iter(["2026-11-30T02:00:00", "2026-11-30T02:04:00"])
+    monkeypatch.setattr(store, "now", lambda: next(clock))
+    monkeypatch.setattr(scheduler, "run_ingestion", lambda: "ok (0 fetched, 0 new)")
+    scheduler.nightly_cycle(db)
+    run = store.recent_runs(conn, 1)[0]
+    assert (run["kind"], run["started_at"]) == ("nightly", "2026-11-30T02:00:00")
+    assert run["finished_at"] == "2026-11-30T02:04:00" and store.finished_on_time(run)
+
+
 # ---- Role-based access (TR6) and forms -------------------------------------------
 
 def test_sign_in_is_required(client):
@@ -398,6 +423,15 @@ def test_staff_can_retag_through_the_form(client, conn):
     assert updated["route"] == "7" and updated["needs_review"] == 0
     assert store.history(conn, item["id"])[0]["changed_by"] == "staff"
     assert client.get("/admin").status_code == 403
+
+
+def test_scrolling_tables_can_be_reached_with_the_keyboard(client):
+    """TR11: a scrolling table with no links or buttons needs its own tab stop."""
+    login(client, "admin")
+    assert b'tabindex="0" role="region" aria-label="Collection run log"' in (
+        client.get("/admin").data)
+    assert b'tabindex="0" role="region" aria-label="Override history"' in (
+        client.get("/feedback/1").data)
 
 
 def test_forms_need_the_csrf_token(client):

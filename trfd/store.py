@@ -105,7 +105,7 @@ def _migrate(conn):
     conn.commit()
 
 
-def _now():
+def now():
     return datetime.now().isoformat(timespec="seconds")
 
 
@@ -411,9 +411,9 @@ def delete_user(conn, user_id):
 
 # ---- Collection run log (TR1, TR8, acceptance criterion 1) ----------------------
 
-def start_run(conn, kind):
+def start_run(conn, kind, started_at=None):
     cur = conn.execute(
-        "INSERT INTO runs (kind, started_at) VALUES (?, ?)", (kind, _now()))
+        "INSERT INTO runs (kind, started_at) VALUES (?, ?)", (kind, started_at or now()))
     conn.commit()
     return cur.lastrowid
 
@@ -421,7 +421,7 @@ def start_run(conn, kind):
 def finish_run(conn, run_id, status, stored=0, alerts=0, message=""):
     conn.execute(
         "UPDATE runs SET finished_at = ?, status = ?, stored = ?, alerts = ?, message = ?"
-        " WHERE id = ?", (_now(), status, stored, alerts, message, run_id))
+        " WHERE id = ?", (now(), status, stored, alerts, message, run_id))
     conn.commit()
 
 

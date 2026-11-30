@@ -18,7 +18,10 @@ TRANSIT_TERMS = re.compile(
     r"presto|driver|platform|line \d|trillium|confederation|fares?)\b", re.I)
 
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-HANDLE = re.compile(r"(?<![\w/])(?:/?u/|@)[A-Za-z0-9_-]{2,}")
+# Reddit text may escape an underscore in a username (u/some\_rider).
+PROFILE = re.compile(
+    r"(?:https?://)?(?:\w{1,20}\.)?reddit\.com/u(?:ser)?/(?:\\?[A-Za-z0-9_-])+", re.I)
+HANDLE = re.compile(r"(?<![\w/])(?:/?u/|@)(?:\\?[A-Za-z0-9_-]){2,}")
 PHONE = re.compile(r"(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b")
 
 
@@ -57,6 +60,7 @@ def is_transit_relevant(text):
 
 
 def scrub_pii(text):
+    text = PROFILE.sub("[user removed]", text)
     text = EMAIL.sub("[email removed]", text)
     text = HANDLE.sub("[user removed]", text)
     return PHONE.sub("[phone removed]", text)
@@ -87,11 +91,12 @@ def located_share(records):
     return round(100 * sum(1 for r in specific if r["route"] or r["stop"]) / len(specific))
 
 
-def run_cycle(db_path=None, kind="manual", note=""):
+def run_cycle(db_path=None, kind="manual", note="", started_at=None):
     """One pipeline cycle: collect, process, store new items, check alerts.
-    Logged in the runs table. Returns (new records stored, alerts raised)."""
+    Logged in the runs table; started_at is set when the Node ingestion step ran
+    first. Returns (new records stored, alerts raised)."""
     conn = store.connect(db_path)
-    run_id = store.start_run(conn, kind)
+    run_id = store.start_run(conn, kind, started_at)
     try:
         raw, status = collectors.collect(store.enabled_sources(conn))
         records = process(raw)
