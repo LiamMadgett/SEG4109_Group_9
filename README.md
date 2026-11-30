@@ -101,8 +101,22 @@ under OC Transpo's developer terms.
 npm test
 ```
 
+JavaScript linting (Node.js 20.19 or newer):
+
+```powershell
+npm install --no-package-lock --workspaces=false
+npm run lint
+```
+
 ## Documentation
 
 - [Software Components](docs/COMPONENTS.md)
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Development Methodology](docs/METHODOLOGY.md)
+- [Data Pipeline Diagram](docs/DATA_PIPELINE.md)
+- [Data Model: ERD and Data Dictionary](docs/DATA_MODEL.md)
+- [Project Network Diagram](docs/risk-simulation/NETWORK.md)
+- [Schedule Risk Simulation](docs/risk-simulation/RESULTS.md)
+- [Static Code Analysis Report](docs/testing/STATIC_ANALYSIS.md)
+- [Dynamic Code Analysis Report](docs/testing/DYNAMIC_ANALYSIS.md)
+- [Tools and Resources](docs/TOOLS.md)

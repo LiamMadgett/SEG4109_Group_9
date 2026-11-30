@@ -1,0 +1,7 @@
+milestone,name,baseline_date,prob_met_gates_held,prob_met_gates_released
+M1,Phase 1 report and video submitted,2026-10-08,0.8431,0.8431
+M2,Requirements specification and WBS complete,2026-10-22,0.9474,0.9715
+M3,"Architecture, data model and interface wireframes approved",2026-11-05,0.9792,0.9967
+M4,Collection and sentiment pipeline running on sample data,2026-11-19,0.9840,0.9994
+M5,Dashboard prototype functional end to end,2026-12-03,1.0000,1.0000
+M6,Final report and demonstration,2026-12-05,0.0418,0.9819
