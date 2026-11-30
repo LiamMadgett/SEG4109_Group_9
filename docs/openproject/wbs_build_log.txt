@@ -1,0 +1,459 @@
+PS C:\Users\aryan\Downloads> $env:OP_API_KEY = "<YOUR-API-TOKEN>"
+PS C:\Users\aryan\Downloads> python build_trfd_wbs.py --reset
+TRFD WBS: 10 deliverables, 55 work packages, 6 milestones, 97 dependencies, 288 h of work
+WBS dictionary written to C:\Users\aryan\Downloads\TRFD_WBS.csv
+
+== Connecting to http://localhost:8080
+    GET    /api/v3/users/me  -> 200
+    GET    /api/v3  -> 200
+  Signed in as OpenProject Admin - OpenProject 17.9.1
+    GET    /api/v3/days/week  -> 200
+    GET    /api/v3/days/non_working?filters=[{"date": {"operator": "<>d", "values": ["2026-08-14", "2027-04-02"  -> 200
+  Working days: Mon, Tue, Wed, Thu, Fri
+
+== Project
+    GET    /api/v3/projects/trfd  -> 200
+  Using existing project 'TRFD - Transit Rider Feedback Dashboard' (id 6)
+
+== Work package types
+    GET    /api/v3/projects/6/types  -> 200
+  Enabled: Epic, Milestone, Task
+    GET    /api/v3/projects/6/work_packages?pageSize=1000&filters=[]  -> 200
+
+== Reset: deleting 71 existing work packages
+    DELETE /api/v3/work_packages/148  -> 204
+    DELETE /api/v3/work_packages/147  -> 204
+    DELETE /api/v3/work_packages/146  -> 204
+    DELETE /api/v3/work_packages/145  -> 204
+    DELETE /api/v3/work_packages/144  -> 204
+    DELETE /api/v3/work_packages/143  -> 204
+    DELETE /api/v3/work_packages/142  -> 204
+    DELETE /api/v3/work_packages/141  -> 204
+    DELETE /api/v3/work_packages/140  -> 204
+    DELETE /api/v3/work_packages/139  -> 204
+    DELETE /api/v3/work_packages/138  -> 204
+    DELETE /api/v3/work_packages/137  -> 204
+    DELETE /api/v3/work_packages/136  -> 204
+    DELETE /api/v3/work_packages/135  -> 204
+    DELETE /api/v3/work_packages/134  -> 204
+    DELETE /api/v3/work_packages/133  -> 204
+    DELETE /api/v3/work_packages/132  -> 204
+    DELETE /api/v3/work_packages/131  -> 204
+    DELETE /api/v3/work_packages/130  -> 204
+    DELETE /api/v3/work_packages/129  -> 204
+    DELETE /api/v3/work_packages/128  -> 204
+    DELETE /api/v3/work_packages/127  -> 204
+    DELETE /api/v3/work_packages/126  -> 204
+    DELETE /api/v3/work_packages/125  -> 204
+    DELETE /api/v3/work_packages/124  -> 204
+    DELETE /api/v3/work_packages/123  -> 204
+    DELETE /api/v3/work_packages/122  -> 204
+    DELETE /api/v3/work_packages/121  -> 204
+    DELETE /api/v3/work_packages/120  -> 204
+    DELETE /api/v3/work_packages/119  -> 204
+    DELETE /api/v3/work_packages/118  -> 204
+    DELETE /api/v3/work_packages/117  -> 204
+    DELETE /api/v3/work_packages/116  -> 204
+    DELETE /api/v3/work_packages/115  -> 204
+    DELETE /api/v3/work_packages/114  -> 204
+    DELETE /api/v3/work_packages/113  -> 204
+    DELETE /api/v3/work_packages/112  -> 204
+    DELETE /api/v3/work_packages/111  -> 204
+    DELETE /api/v3/work_packages/110  -> 204
+    DELETE /api/v3/work_packages/109  -> 204
+    DELETE /api/v3/work_packages/108  -> 204
+    DELETE /api/v3/work_packages/107  -> 204
+    DELETE /api/v3/work_packages/106  -> 204
+    DELETE /api/v3/work_packages/105  -> 204
+    DELETE /api/v3/work_packages/104  -> 204
+    DELETE /api/v3/work_packages/103  -> 204
+    DELETE /api/v3/work_packages/102  -> 204
+    DELETE /api/v3/work_packages/101  -> 204
+    DELETE /api/v3/work_packages/100  -> 204
+    DELETE /api/v3/work_packages/99  -> 204
+    DELETE /api/v3/work_packages/98  -> 204
+    DELETE /api/v3/work_packages/97  -> 204
+    DELETE /api/v3/work_packages/96  -> 204
+    DELETE /api/v3/work_packages/95  -> 204
+    DELETE /api/v3/work_packages/94  -> 204
+    DELETE /api/v3/work_packages/93  -> 204
+    DELETE /api/v3/work_packages/92  -> 204
+    DELETE /api/v3/work_packages/91  -> 204
+    DELETE /api/v3/work_packages/90  -> 204
+    DELETE /api/v3/work_packages/89  -> 204
+    DELETE /api/v3/work_packages/88  -> 204
+    DELETE /api/v3/work_packages/87  -> 204
+    DELETE /api/v3/work_packages/86  -> 204
+    DELETE /api/v3/work_packages/85  -> 204
+    DELETE /api/v3/work_packages/84  -> 204
+    DELETE /api/v3/work_packages/83  -> 204
+    DELETE /api/v3/work_packages/82  -> 204
+    DELETE /api/v3/work_packages/81  -> 204
+    DELETE /api/v3/work_packages/80  -> 204
+    DELETE /api/v3/work_packages/79  -> 204
+    DELETE /api/v3/work_packages/78  -> 204
+    GET    /api/v3/statuses  -> 200
+
+== Team members
+    GET    /api/v3/roles  -> 200
+    GET    /api/v3/users?filters=[{"login": {"operator": "=", "values": ["apandit"]}}]  -> 200
+    POST   /api/v3/memberships  -> 422
+    GET    /api/v3/users?filters=[{"login": {"operator": "=", "values": ["sspencer"]}}]  -> 200
+    POST   /api/v3/memberships  -> 422
+    GET    /api/v3/users?filters=[{"login": {"operator": "=", "values": ["lmadgett"]}}]  -> 200
+    POST   /api/v3/memberships  -> 422
+    GET    /api/v3/users?filters=[{"login": {"operator": "=", "values": ["amirzakhalili"]}}]  -> 200
+    POST   /api/v3/memberships  -> 422
+  Team: Aryan Pandit, Sam Spencer, Liam Madgett, Ali Mirzakhalili
+
+== Work packages (WBS elements and milestones)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #149  1.1 Project definition (Phase 1)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #150  1.1.1 Project proposal (Figure 2.5A form)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #151  1.1.2 Brief risk assessment (Figure 2.5B form)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #152  1.1.3 Project scope statement
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #153  1.1.4 Context-level data flow diagram
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #154  1.1.5 RACI matrix
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #155  1.1.6 Phase 1 presentation video (5 min)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #156  M1 Phase 1 report and video submitted
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #157  1.2 Project planning and control (Phase 2)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #158  1.2.1 Development methodology selection
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #159  1.2.2 Project charter
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #160  1.2.3 Work breakdown structure (OpenProject, API script)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #161  1.2.4 Project network diagram and schedule
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #162  1.2.5 Project communication plan
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #163  1.2.6 Budget estimate report (baseline, contingency and mana
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #164  1.2.7 Risk analysis portfolio (RBS, risk register and respon
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #165  1.2.8 Risk analysis simulation (Monte Carlo / PERT)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #166  1.3 Requirements and analysis
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #167  1.3.1 Requirements specification and user stories
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #168  1.3.2 Level-0 data flow diagram
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #169  1.3.3 Source API access and GTFS feed set-up
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #170  M2 Requirements specification and WBS complete
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #171  1.4 System design
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #172  1.4.1 System architecture
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #173  1.4.2 ERD and data dictionary (schema-on-write / ETL)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #174  1.4.3 Data pipeline diagram
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #175  1.4.4 Dashboard UI wireframes
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #176  1.4.5 API specification
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #177  M3 Architecture, data model and interface wireframes approve
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #178  1.5 Collection service
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #179  1.5.1 Reddit connector
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #180  1.5.2 App Store reviews connector
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #181  1.5.3 Google Maps station reviews connector
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #182  1.5.4 Record normalization and cross-source de-duplication
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #183  1.5.5 Transit relevance filter
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #184  1.5.6 PII scrubber
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #185  1.5.7 Nightly scheduler and free-tier deployment
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #186  1.6 Sentiment engine
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #187  1.6.1 Validation set labelling (500 items)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #188  1.6.2 Baseline sentiment classifier
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #189  1.6.3 Sarcasm and slang handling
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #190  1.6.4 Confidence scoring
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #191  1.6.5 Validation run and tuning (80% agreement)
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #192  M4 Collection and sentiment pipeline running on sample data
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #193  1.7 Tagging module
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #194  1.7.1 GTFS loader and colloquial alias dictionary
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #195  1.7.2 Route and stop resolver
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #196  1.7.3 Issue category classifier
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #197  1.7.4 Manual tagging queue
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #198  1.8 Dashboard
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #199  1.8.1 Dashboard back end and role-based access
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #200  1.8.2 Geographic hotspot map
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #201  1.8.3 Sentiment trend charts
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #202  1.8.4 Filterable feedback table
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #203  1.8.5 Retagging and override screen
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #204  1.8.6 Threshold-based alerting
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #205  1.8.7 WCAG 2.1 AA accessibility review
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #206  1.8.8 End-to-end component integration
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #207  M5 Dashboard prototype functional end to end
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #208  1.9 Testing and quality assurance
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #209  1.9.1 Test strategy and plan
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #210  1.9.2 Static code analysis report
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #211  1.9.3 Dynamic code analysis report (unit and integration tes
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #212  1.9.4 Performance tests (3 s page load, nightly cycle before
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #213  1.9.5 Five consecutive unattended daily collection cycles
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #214  1.9.6 Defect fixing and regression testing
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #215  1.10 Project closure
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #216  1.10.1 Final report and technical documentation
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #217  1.10.2 Demonstration preparation
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #218  1.10.3 Lessons learned report
+    POST   /api/v3/projects/6/work_packages?notify=false  -> 201  #219  M6 Final report and demonstration
+
+== Relations (finish-to-start: successor follows predecessor)
+    POST   /api/v3/work_packages/151/relations  -> 201  #156  1.1.2 follows 1.1.1
+    POST   /api/v3/work_packages/152/relations  -> 201  #157  1.1.3 follows 1.1.1
+    POST   /api/v3/work_packages/153/relations  -> 201  #158  1.1.4 follows 1.1.3
+    POST   /api/v3/work_packages/154/relations  -> 201  #159  1.1.5 follows 1.1.3
+    POST   /api/v3/work_packages/155/relations  -> 201  #160  1.1.6 follows 1.1.2
+    POST   /api/v3/work_packages/155/relations  -> 201  #161  1.1.6 follows 1.1.4
+    POST   /api/v3/work_packages/155/relations  -> 201  #162  1.1.6 follows 1.1.5
+    POST   /api/v3/work_packages/156/relations  -> 201  #163  M1 follows 1.1.6
+    POST   /api/v3/work_packages/158/relations  -> 201  #164  1.2.1 follows M1
+    POST   /api/v3/work_packages/159/relations  -> 201  #165  1.2.2 follows M1
+    POST   /api/v3/work_packages/160/relations  -> 201  #166  1.2.3 follows 1.2.1
+    POST   /api/v3/work_packages/161/relations  -> 201  #167  1.2.4 follows 1.2.3
+    POST   /api/v3/work_packages/162/relations  -> 201  #168  1.2.5 follows 1.2.2
+    POST   /api/v3/work_packages/163/relations  -> 201  #169  1.2.6 follows 1.2.4
+    POST   /api/v3/work_packages/164/relations  -> 201  #170  1.2.7 follows 1.2.3
+    POST   /api/v3/work_packages/165/relations  -> 201  #171  1.2.8 follows 1.2.4
+    POST   /api/v3/work_packages/165/relations  -> 201  #172  1.2.8 follows 1.2.7
+    POST   /api/v3/work_packages/167/relations  -> 201  #173  1.3.1 follows M1
+    POST   /api/v3/work_packages/168/relations  -> 201  #174  1.3.2 follows 1.3.1
+    POST   /api/v3/work_packages/169/relations  -> 201  #175  1.3.3 follows M1
+    POST   /api/v3/work_packages/170/relations  -> 201  #176  M2 follows 1.2.3
+    POST   /api/v3/work_packages/170/relations  -> 201  #177  M2 follows 1.3.2
+    POST   /api/v3/work_packages/172/relations  -> 201  #178  1.4.1 follows M2
+    POST   /api/v3/work_packages/173/relations  -> 201  #179  1.4.2 follows 1.4.1
+    POST   /api/v3/work_packages/174/relations  -> 201  #180  1.4.3 follows 1.4.1
+    POST   /api/v3/work_packages/175/relations  -> 201  #181  1.4.4 follows M2
+    POST   /api/v3/work_packages/176/relations  -> 201  #182  1.4.5 follows 1.4.1
+    POST   /api/v3/work_packages/177/relations  -> 201  #183  M3 follows 1.4.2
+    POST   /api/v3/work_packages/177/relations  -> 201  #184  M3 follows 1.4.3
+    POST   /api/v3/work_packages/177/relations  -> 201  #185  M3 follows 1.4.4
+    POST   /api/v3/work_packages/177/relations  -> 201  #186  M3 follows 1.4.5
+    POST   /api/v3/work_packages/179/relations  -> 201  #187  1.5.1 follows M3
+    POST   /api/v3/work_packages/179/relations  -> 201  #188  1.5.1 follows 1.3.3
+    POST   /api/v3/work_packages/180/relations  -> 201  #189  1.5.2 follows M3
+    POST   /api/v3/work_packages/180/relations  -> 201  #190  1.5.2 follows 1.3.3
+    POST   /api/v3/work_packages/181/relations  -> 201  #191  1.5.3 follows M3
+    POST   /api/v3/work_packages/181/relations  -> 201  #192  1.5.3 follows 1.3.3
+    POST   /api/v3/work_packages/182/relations  -> 201  #193  1.5.4 follows 1.5.1
+    POST   /api/v3/work_packages/182/relations  -> 201  #194  1.5.4 follows 1.5.2
+    POST   /api/v3/work_packages/182/relations  -> 201  #195  1.5.4 follows 1.5.3
+    POST   /api/v3/work_packages/183/relations  -> 201  #196  1.5.5 follows 1.5.4
+    POST   /api/v3/work_packages/184/relations  -> 201  #197  1.5.6 follows 1.5.4
+    POST   /api/v3/work_packages/185/relations  -> 201  #198  1.5.7 follows 1.5.5
+    POST   /api/v3/work_packages/185/relations  -> 201  #199  1.5.7 follows 1.5.6
+    POST   /api/v3/work_packages/187/relations  -> 201  #200  1.6.1 follows 1.3.3
+    POST   /api/v3/work_packages/188/relations  -> 201  #201  1.6.2 follows M3
+    POST   /api/v3/work_packages/189/relations  -> 201  #202  1.6.3 follows 1.6.2
+    POST   /api/v3/work_packages/190/relations  -> 201  #203  1.6.4 follows 1.6.2
+    POST   /api/v3/work_packages/191/relations  -> 201  #204  1.6.5 follows 1.6.1
+    POST   /api/v3/work_packages/191/relations  -> 201  #205  1.6.5 follows 1.6.3
+    POST   /api/v3/work_packages/191/relations  -> 201  #206  1.6.5 follows 1.6.4
+    POST   /api/v3/work_packages/192/relations  -> 201  #207  M4 follows 1.5.7
+    POST   /api/v3/work_packages/192/relations  -> 201  #208  M4 follows 1.6.5
+    POST   /api/v3/work_packages/194/relations  -> 201  #209  1.7.1 follows M3
+    POST   /api/v3/work_packages/194/relations  -> 201  #210  1.7.1 follows 1.3.3
+    POST   /api/v3/work_packages/195/relations  -> 201  #211  1.7.2 follows 1.7.1
+    POST   /api/v3/work_packages/196/relations  -> 201  #212  1.7.3 follows M3
+    POST   /api/v3/work_packages/197/relations  -> 201  #213  1.7.4 follows 1.7.2
+    POST   /api/v3/work_packages/199/relations  -> 201  #214  1.8.1 follows M3
+    POST   /api/v3/work_packages/200/relations  -> 201  #215  1.8.2 follows 1.8.1
+    POST   /api/v3/work_packages/201/relations  -> 201  #216  1.8.3 follows 1.8.1
+    POST   /api/v3/work_packages/202/relations  -> 201  #217  1.8.4 follows 1.8.1
+    POST   /api/v3/work_packages/203/relations  -> 201  #218  1.8.5 follows 1.8.4
+    POST   /api/v3/work_packages/203/relations  -> 201  #219  1.8.5 follows 1.7.4
+    POST   /api/v3/work_packages/204/relations  -> 201  #220  1.8.6 follows 1.8.1
+    POST   /api/v3/work_packages/204/relations  -> 201  #221  1.8.6 follows M4
+    POST   /api/v3/work_packages/205/relations  -> 201  #222  1.8.7 follows 1.8.2
+    POST   /api/v3/work_packages/205/relations  -> 201  #223  1.8.7 follows 1.8.3
+    POST   /api/v3/work_packages/205/relations  -> 201  #224  1.8.7 follows 1.8.4
+    POST   /api/v3/work_packages/205/relations  -> 201  #225  1.8.7 follows 1.8.5
+    POST   /api/v3/work_packages/206/relations  -> 201  #226  1.8.8 follows M4
+    POST   /api/v3/work_packages/206/relations  -> 201  #227  1.8.8 follows 1.7.3
+    POST   /api/v3/work_packages/206/relations  -> 201  #228  1.8.8 follows 1.8.5
+    POST   /api/v3/work_packages/206/relations  -> 201  #229  1.8.8 follows 1.8.6
+    POST   /api/v3/work_packages/207/relations  -> 201  #230  M5 follows 1.8.7
+    POST   /api/v3/work_packages/207/relations  -> 201  #231  M5 follows 1.8.8
+    POST   /api/v3/work_packages/207/relations  -> 201  #232  M5 follows 1.9.5
+    POST   /api/v3/work_packages/209/relations  -> 201  #233  1.9.1 follows M2
+    POST   /api/v3/work_packages/210/relations  -> 201  #234  1.9.2 follows M4
+    POST   /api/v3/work_packages/211/relations  -> 201  #235  1.9.3 follows 1.9.1
+    POST   /api/v3/work_packages/211/relations  -> 201  #236  1.9.3 follows 1.8.8
+    POST   /api/v3/work_packages/212/relations  -> 201  #237  1.9.4 follows 1.8.8
+    POST   /api/v3/work_packages/213/relations  -> 201  #238  1.9.5 follows M4
+    POST   /api/v3/work_packages/214/relations  -> 201  #239  1.9.6 follows 1.9.2
+    POST   /api/v3/work_packages/214/relations  -> 201  #240  1.9.6 follows 1.9.3
+    POST   /api/v3/work_packages/214/relations  -> 201  #241  1.9.6 follows 1.9.4
+    POST   /api/v3/work_packages/216/relations  -> 201  #242  1.10.1 follows 1.2.5
+    POST   /api/v3/work_packages/216/relations  -> 201  #243  1.10.1 follows 1.2.6
+    POST   /api/v3/work_packages/216/relations  -> 201  #244  1.10.1 follows 1.2.8
+    POST   /api/v3/work_packages/216/relations  -> 201  #245  1.10.1 follows 1.9.3
+    POST   /api/v3/work_packages/216/relations  -> 201  #246  1.10.1 follows 1.9.4
+    POST   /api/v3/work_packages/217/relations  -> 201  #247  1.10.2 follows 1.8.8
+    POST   /api/v3/work_packages/218/relations  -> 201  #248  1.10.3 follows M5
+    POST   /api/v3/work_packages/219/relations  -> 201  #249  M6 follows 1.9.6
+    POST   /api/v3/work_packages/219/relations  -> 201  #250  M6 follows 1.10.1
+    POST   /api/v3/work_packages/219/relations  -> 201  #251  M6 follows 1.10.2
+    POST   /api/v3/work_packages/219/relations  -> 201  #252  M6 follows 1.10.3
+  97 relations created
+
+== Fixed dates: milestones and completed Phase 1 work
+    GET    /api/v3/work_packages/150  -> 200
+    GET    /api/v3/work_packages/151  -> 200
+    PATCH  /api/v3/work_packages/151?notify=false  -> 200  1.1.2 fixed on 2026-09-18 - 2026-09-23
+    GET    /api/v3/work_packages/152  -> 200
+    PATCH  /api/v3/work_packages/152?notify=false  -> 200  1.1.3 fixed on 2026-09-18 - 2026-09-25
+    GET    /api/v3/work_packages/153  -> 200
+    PATCH  /api/v3/work_packages/153?notify=false  -> 200  1.1.4 fixed on 2026-09-28 - 2026-09-30
+    GET    /api/v3/work_packages/154  -> 200
+    PATCH  /api/v3/work_packages/154?notify=false  -> 200  1.1.5 fixed on 2026-09-28 - 2026-09-29
+    GET    /api/v3/work_packages/155  -> 200
+    PATCH  /api/v3/work_packages/155?notify=false  -> 200  1.1.6 fixed on 2026-10-01 - 2026-10-06
+    GET    /api/v3/work_packages/156  -> 200
+    PATCH  /api/v3/work_packages/156?notify=false  -> 200  M1 fixed on 2026-10-08
+    GET    /api/v3/work_packages/170  -> 200
+    PATCH  /api/v3/work_packages/170?notify=false  -> 200  M2 fixed on 2026-10-22
+    GET    /api/v3/work_packages/177  -> 200
+    PATCH  /api/v3/work_packages/177?notify=false  -> 200  M3 fixed on 2026-11-05
+    GET    /api/v3/work_packages/192  -> 200
+    PATCH  /api/v3/work_packages/192?notify=false  -> 200  M4 fixed on 2026-11-19
+    GET    /api/v3/work_packages/207  -> 200
+    PATCH  /api/v3/work_packages/207?notify=false  -> 200  M5 fixed on 2026-12-03
+    GET    /api/v3/work_packages/219  -> 200
+    PATCH  /api/v3/work_packages/219?notify=false  -> 200  M6 fixed on 2026-12-05
+  11 work packages set back to their fixed dates
+
+== Automatic scheduling
+    GET    /api/v3/work_packages/158  -> 200
+    GET    /api/v3/work_packages/159  -> 200
+    GET    /api/v3/work_packages/160  -> 200
+    GET    /api/v3/work_packages/161  -> 200
+    GET    /api/v3/work_packages/162  -> 200
+    GET    /api/v3/work_packages/163  -> 200
+    GET    /api/v3/work_packages/164  -> 200
+    GET    /api/v3/work_packages/165  -> 200
+    GET    /api/v3/work_packages/167  -> 200
+    GET    /api/v3/work_packages/168  -> 200
+    GET    /api/v3/work_packages/169  -> 200
+    GET    /api/v3/work_packages/172  -> 200
+    GET    /api/v3/work_packages/173  -> 200
+    GET    /api/v3/work_packages/174  -> 200
+    GET    /api/v3/work_packages/175  -> 200
+    GET    /api/v3/work_packages/176  -> 200
+    GET    /api/v3/work_packages/179  -> 200
+    GET    /api/v3/work_packages/180  -> 200
+    GET    /api/v3/work_packages/181  -> 200
+    GET    /api/v3/work_packages/182  -> 200
+    GET    /api/v3/work_packages/183  -> 200
+    GET    /api/v3/work_packages/184  -> 200
+    GET    /api/v3/work_packages/185  -> 200
+    GET    /api/v3/work_packages/187  -> 200
+    GET    /api/v3/work_packages/188  -> 200
+    GET    /api/v3/work_packages/189  -> 200
+    GET    /api/v3/work_packages/190  -> 200
+    GET    /api/v3/work_packages/191  -> 200
+    GET    /api/v3/work_packages/194  -> 200
+    GET    /api/v3/work_packages/195  -> 200
+    GET    /api/v3/work_packages/196  -> 200
+    GET    /api/v3/work_packages/197  -> 200
+    GET    /api/v3/work_packages/199  -> 200
+    GET    /api/v3/work_packages/200  -> 200
+    GET    /api/v3/work_packages/201  -> 200
+    GET    /api/v3/work_packages/202  -> 200
+    GET    /api/v3/work_packages/203  -> 200
+    GET    /api/v3/work_packages/204  -> 200
+    GET    /api/v3/work_packages/205  -> 200
+    GET    /api/v3/work_packages/206  -> 200
+    GET    /api/v3/work_packages/213  -> 200
+    GET    /api/v3/work_packages/209  -> 200
+    GET    /api/v3/work_packages/210  -> 200
+    GET    /api/v3/work_packages/211  -> 200
+    GET    /api/v3/work_packages/212  -> 200
+    GET    /api/v3/work_packages/214  -> 200
+    GET    /api/v3/work_packages/216  -> 200
+    GET    /api/v3/work_packages/217  -> 200
+    GET    /api/v3/work_packages/218  -> 200
+    GET    /api/v3/work_packages/149  -> 200
+    GET    /api/v3/work_packages/157  -> 200
+    GET    /api/v3/work_packages/166  -> 200
+    GET    /api/v3/work_packages/171  -> 200
+    GET    /api/v3/work_packages/178  -> 200
+    GET    /api/v3/work_packages/186  -> 200
+    GET    /api/v3/work_packages/193  -> 200
+    GET    /api/v3/work_packages/198  -> 200
+    GET    /api/v3/work_packages/208  -> 200
+    GET    /api/v3/work_packages/215  -> 200
+  59 work packages scheduled automatically (59 already were)
+
+== Check: OpenProject dates vs. plan
+    GET    /api/v3/projects/6/work_packages?pageSize=1000&filters=[]  -> 200
+  All 71 work packages match the planned dates
+
+== Saved views
+    GET    /api/v3/queries?filters=[{"project": {"operator": "=", "values": ["6"]}}]  -> 200
+  = TRFD WBS (already exists)
+  = TRFD Schedule (Gantt) (already exists)
+
+1     TRFD - Transit Rider Feedback Dashboard   2026-09-14 -> 2026-12-05
+  1.1    Project definition (Phase 1)                               2026-09-14 -> 2026-10-06   39 h
+    1.1.1   Project proposal (Figure 2.5A form)                    2026-09-14 -> 2026-09-17  4d   6 h  Sam
+    1.1.2   Brief risk assessment (Figure 2.5B form)               2026-09-18 -> 2026-09-23  4d   6 h  Ali
+    1.1.3   Project scope statement                                2026-09-18 -> 2026-09-25  6d  10 h  Aryan
+    1.1.4   Context-level data flow diagram                        2026-09-28 -> 2026-09-30  3d   6 h  Liam
+    1.1.5   RACI matrix                                            2026-09-28 -> 2026-09-29  2d   3 h  Aryan
+    1.1.6   Phase 1 presentation video (5 min)                     2026-10-01 -> 2026-10-06  4d   8 h  Liam
+  M1     * Phase 1 report and video submitted                       2026-10-08
+  1.2    Project planning and control (Phase 2)                     2026-10-09 -> 2026-10-30   47 h
+    1.2.1   Development methodology selection                      2026-10-09 -> 2026-10-12  2d   3 h  Ali
+    1.2.2   Project charter                                        2026-10-09 -> 2026-10-13  3d   5 h  Sam
+    1.2.3   Work breakdown structure (OpenProject, API script)     2026-10-13 -> 2026-10-19  5d   8 h  Aryan
+    1.2.4   Project network diagram and schedule                   2026-10-20 -> 2026-10-22  3d   6 h  Liam
+    1.2.5   Project communication plan                             2026-10-14 -> 2026-10-16  3d   4 h  Ali
+    1.2.6   Budget estimate report (baseline, contingency and mana 2026-10-23 -> 2026-10-27  3d   6 h  Sam
+    1.2.7   Risk analysis portfolio (RBS, risk register and respon 2026-10-20 -> 2026-10-27  6d   9 h  Sam
+    1.2.8   Risk analysis simulation (Monte Carlo / PERT)          2026-10-28 -> 2026-10-30  3d   6 h  Aryan
+  1.3    Requirements and analysis                                  2026-10-09 -> 2026-10-20   17 h
+    1.3.1   Requirements specification and user stories            2026-10-09 -> 2026-10-16  6d   9 h  Ali
+    1.3.2   Level-0 data flow diagram                              2026-10-19 -> 2026-10-20  2d   4 h  Liam
+    1.3.3   Source API access and GTFS feed set-up                 2026-10-09 -> 2026-10-15  5d   4 h  Aryan
+  M2     * Requirements specification and WBS complete              2026-10-22
+  1.4    System design                                              2026-10-23 -> 2026-11-03   25 h
+    1.4.1   System architecture                                    2026-10-23 -> 2026-10-28  4d   6 h  Ali
+    1.4.2   ERD and data dictionary (schema-on-write / ETL)        2026-10-29 -> 2026-11-03  4d   6 h  Sam
+    1.4.3   Data pipeline diagram                                  2026-10-29 -> 2026-10-30  2d   3 h  Aryan
+    1.4.4   Dashboard UI wireframes                                2026-10-23 -> 2026-10-29  5d   6 h  Liam
+    1.4.5   API specification                                      2026-10-29 -> 2026-11-02  3d   4 h  Ali
+  M3     * Architecture, data model and interface wireframes approv 2026-11-05
+  1.5    Collection service                                         2026-11-06 -> 2026-11-17   34 h
+    1.5.1   Reddit connector                                       2026-11-06 -> 2026-11-10  3d   6 h  Sam
+    1.5.2   App Store reviews connector                            2026-11-06 -> 2026-11-10  3d   5 h  Aryan
+    1.5.3   Google Maps station reviews connector                  2026-11-06 -> 2026-11-10  3d   5 h  Ali
+    1.5.4   Record normalization and cross-source de-duplication   2026-11-11 -> 2026-11-12  2d   5 h  Sam
+    1.5.5   Transit relevance filter                               2026-11-13 -> 2026-11-16  2d   4 h  Aryan
+    1.5.6   PII scrubber                                           2026-11-13 -> 2026-11-16  2d   5 h  Ali
+    1.5.7   Nightly scheduler and free-tier deployment             2026-11-17 -> 2026-11-17  1d   4 h  Ali
+  1.6    Sentiment engine                                           2026-10-16 -> 2026-11-17   30 h
+    1.6.1   Validation set labelling (500 items)                   2026-10-16 -> 2026-10-29 10d  10 h  Liam
+    1.6.2   Baseline sentiment classifier                          2026-11-06 -> 2026-11-10  3d   6 h  Ali
+    1.6.3   Sarcasm and slang handling                             2026-11-11 -> 2026-11-13  3d   5 h  Aryan
+    1.6.4   Confidence scoring                                     2026-11-11 -> 2026-11-12  2d   3 h  Sam
+    1.6.5   Validation run and tuning (80% agreement)              2026-11-16 -> 2026-11-17  2d   6 h  Ali
+  M4     * Collection and sentiment pipeline running on sample data 2026-11-19
+  1.7    Tagging module                                             2026-11-06 -> 2026-11-18   19 h
+    1.7.1   GTFS loader and colloquial alias dictionary            2026-11-06 -> 2026-11-10  3d   5 h  Liam
+    1.7.2   Route and stop resolver                                2026-11-11 -> 2026-11-16  4d   6 h  Sam
+    1.7.3   Issue category classifier                              2026-11-06 -> 2026-11-10  3d   5 h  Aryan
+    1.7.4   Manual tagging queue                                   2026-11-17 -> 2026-11-18  2d   3 h  Liam
+  1.8    Dashboard                                                  2026-11-06 -> 2026-11-26   36 h
+    1.8.1   Dashboard back end and role-based access               2026-11-06 -> 2026-11-12  5d   7 h  Sam
+    1.8.2   Geographic hotspot map                                 2026-11-13 -> 2026-11-18  4d   6 h  Liam
+    1.8.3   Sentiment trend charts                                 2026-11-13 -> 2026-11-17  3d   4 h  Aryan
+    1.8.4   Filterable feedback table                              2026-11-13 -> 2026-11-17  3d   4 h  Liam
+    1.8.5   Retagging and override screen                          2026-11-19 -> 2026-11-20  2d   4 h  Aryan
+    1.8.6   Threshold-based alerting                               2026-11-20 -> 2026-11-23  2d   4 h  Ali
+    1.8.7   WCAG 2.1 AA accessibility review                       2026-11-23 -> 2026-11-24  2d   3 h  Aryan
+    1.8.8   End-to-end component integration                       2026-11-24 -> 2026-11-26  3d   4 h  Sam
+  M5     * Dashboard prototype functional end to end                2026-12-03
+  1.9    Testing and quality assurance                              2026-10-23 -> 2026-12-04   22 h
+    1.9.1   Test strategy and plan                                 2026-10-23 -> 2026-10-27  3d   3 h  Aryan
+    1.9.2   Static code analysis report                            2026-11-20 -> 2026-11-23  2d   4 h  Liam
+    1.9.3   Dynamic code analysis report (unit and integration tes 2026-11-27 -> 2026-12-01  3d   6 h  Sam
+    1.9.4   Performance tests (3 s page load, nightly cycle before 2026-11-27 -> 2026-11-30  2d   3 h  Aryan
+    1.9.5   Five consecutive unattended daily collection cycles    2026-11-20 -> 2026-11-26  5d   2 h  Aryan
+    1.9.6   Defect fixing and regression testing                   2026-12-02 -> 2026-12-04  3d   4 h  Liam
+  1.10   Project closure                                            2026-11-27 -> 2026-12-04   19 h
+    1.10.1  Final report and technical documentation               2026-12-02 -> 2026-12-04  3d  10 h  Ali
+    1.10.2  Demonstration preparation                              2026-11-27 -> 2026-12-02  4d   6 h  Liam
+    1.10.3  Lessons learned report                                 2026-12-04 -> 2026-12-04  1d   3 h  Sam
+  M6     * Final report and demonstration                           2026-12-05
+
+Work by team member: Sam Spencer 72 h, Ali Mirzakhalili 72 h, Aryan Pandit 72 h, Liam Madgett 72 h  (total 288 h)
+
+340 API requests sent.
+Done. Open:
+  WBS table: http://localhost:8080/projects/trfd/work_packages
+  Gantt:     http://localhost:8080/projects/trfd/gantt
+Pick the saved views 'TRFD WBS' / 'TRFD Schedule (Gantt)' in the left sidebar; the default view hides closed (Phase 1) work packages.
+PS C:\Users\aryan\Downloads>

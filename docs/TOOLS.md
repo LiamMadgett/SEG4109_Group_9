@@ -8,7 +8,7 @@ As of Nov 29, 2026. All tools are free or have a free tier (TR12).
 | :--- | :--- | :--- |
 | Visual Paradigm Online | Data flow diagrams | Phase 1 report (context DFD) |
 | Mermaid | Architecture, data pipeline, ERD and network diagrams, drawn by GitHub from text | [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_PIPELINE.md](DATA_PIPELINE.md), [DATA_MODEL.md](DATA_MODEL.md), [NETWORK.md](risk-simulation/NETWORK.md); PNG copies in [diagrams/](diagrams/) |
-| OpenProject 17.9.1 (Docker) | WBS, schedule, milestones | Built by script through the OpenProject API; each member runs a local copy |
+| OpenProject 17.9.1 (Docker) | WBS, schedule, milestones, risk register | [openproject/](openproject/README.md): scripts for the OpenProject API, WBS and risk CSVs, and the build log. Each member runs a local copy. The WBS was built on Nov 7; the risk script was tested but not run on a real OpenProject instance |
 | Python (standard library) | Monte Carlo and PERT simulation, in place of Crystal Ball or Primavera | [risk-simulation/](risk-simulation/RESULTS.md) |
 
 ## Versioning
