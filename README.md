@@ -116,6 +116,7 @@ npm run lint
 - [API Specification](docs/API.md)
 - [Data Pipeline Diagram](docs/DATA_PIPELINE.md)
 - [Data Model: ERD and Data Dictionary](docs/DATA_MODEL.md)
+- [OpenProject Planning Files: WBS and Risk Register](docs/openproject/README.md)
 - [Project Network Diagram](docs/risk-simulation/NETWORK.md)
 - [Schedule Risk Simulation](docs/risk-simulation/RESULTS.md)
 - [Static Code Analysis Report](docs/testing/STATIC_ANALYSIS.md)
